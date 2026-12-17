@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" role="img" aria-label="ttftstat terminal waterfall and streaming latency showcase">
+  <defs>
+    <linearGradient id="termBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="520" rx="12" fill="url(#termBg)" stroke="#1e293b" stroke-width="2"/>
+  <rect width="880" height="36" rx="12" fill="#1e293b"/>
+  <rect y="22" width="880" height="14" fill="#1e293b"/>
+  <circle cx="22" cy="18" r="6" fill="#ef4444"/>
+  <circle cx="42" cy="18" r="6" fill="#f59e0b"/>
+  <circle cx="62" cy="18" r="6" fill="#10b981"/>
+  <text x="440" y="23" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" text-anchor="middle">uvx ttftstat --demo — LLM &amp; SSE Streaming Latency Waterfall</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.2">
+    <text x="24" y="62" fill="#38bdf8" font-weight="bold">$</text>
+    <text x="40" y="62" fill="#f8fafc" font-weight="bold">uvx ttftstat --demo</text>
+
+    <text x="24" y="86" fill="#38bdf8" font-weight="bold">╭──────────────────────────────────────────────────────────────────────────────╮</text>
+    <text x="24" y="103" fill="#38bdf8" font-weight="bold">│</text>
+    <text x="40" y="103" fill="#f8fafc" font-weight="bold">ttftstat</text>
+    <text x="116" y="103" fill="#cbd5e1">· LLM &amp; SSE Streaming Waterfall, TTFT &amp; Tail-Jitter Profiler</text>
+    <text x="614" y="103" fill="#38bdf8" font-weight="bold">│</text>
+    <text x="24" y="120" fill="#38bdf8" font-weight="bold">╰──────────────────────────────────────────────────────────────────────────────╯</text>
+
+    <text x="34" y="140" fill="#94a3b8">Target   :</text>
+    <text x="118" y="140" fill="#f8fafc" font-weight="bold">cloud-reasoning</text>
+    <text x="248" y="140" fill="#94a3b8">·  Protocol:</text>
+    <text x="348" y="140" fill="#38bdf8">openai</text>
+    <text x="408" y="140" fill="#94a3b8">·  Model:</text>
+    <text x="484" y="140" fill="#f8fafc" font-weight="bold">deepseek-r1-cloud</text>
+    <text x="634" y="140" fill="#10b981">·  HTTP 200 (3 runs)</text>
+
+    <!-- Phase Waterfall Timeline -->
+    <text x="34" y="166" fill="#f8fafc" font-weight="bold">Phase Waterfall Timeline (Socket ──▶ TTFT ──▶ Reasoning ──▶ Content Stream)</text>
+
+    <text x="44" y="187" fill="#cbd5e1">DNS + TCP + TLS</text>
+    <rect x="196" y="175" width="380" height="14" rx="3" fill="#1e293b"/>
+    <rect x="196" y="175" width="8" height="14" rx="2" fill="#38bdf8"/>
+    <text x="590" y="187" fill="#e2e8f0">  0.12 ms  (127.0.0.1 loopback)</text>
+
+    <text x="44" y="207" fill="#cbd5e1">HTTP Headers TTFB</text>
+    <rect x="196" y="195" width="380" height="14" rx="3" fill="#1e293b"/>
+    <rect x="204" y="195" width="14" height="14" rx="2" fill="#60a5fa"/>
+    <text x="590" y="207" fill="#e2e8f0">  6.18 ms  (status 200 + SSE headers)</text>
+
+    <text x="44" y="227" fill="#10b981" font-weight="bold">Prefill ──▶ TTFT</text>
+    <rect x="196" y="215" width="380" height="14" rx="3" fill="#1e293b"/>
+    <rect x="218" y="215" width="56" height="14" rx="2" fill="#10b981"/>
+    <text x="590" y="227" fill="#10b981" font-weight="bold"> 44.31 ms  (Time to First Token)</text>
+
+    <text x="44" y="247" fill="#c084fc" font-weight="bold">Reasoning / Think</text>
+    <rect x="196" y="235" width="380" height="14" rx="3" fill="#1e293b"/>
+    <rect x="274" y="235" width="134" height="14" rx="2" fill="#a855f7"/>
+    <text x="590" y="247" fill="#c084fc"> 97.68 ms  (1st answer @ 141.99 ms)</text>
+
+    <text x="44" y="267" fill="#cbd5e1">Content Streaming</text>
+    <rect x="196" y="255" width="380" height="14" rx="3" fill="#1e293b"/>
+    <rect x="408" y="255" width="168" height="14" rx="2" fill="#06b6d4"/>
+    <text x="590" y="267" fill="#e2e8f0">123.85 ms  (262.1 tok/s decode)</text>
+
+    <text x="44" y="287" fill="#f8fafc" font-weight="bold">Total Wall Time</text>
+    <rect x="196" y="278" width="380" height="6" rx="3" fill="#f8fafc"/>
+    <text x="590" y="287" fill="#f8fafc" font-weight="bold">265.84 ms  (221.9 tok/s overall)</text>
+
+    <!-- Inter-Token Latency Histogram -->
+    <text x="34" y="317" fill="#f8fafc" font-weight="bold">Inter-Token Latency (ITL):</text>
+    <text x="242" y="317" fill="#10b981" font-weight="bold">p50 8.48 ms</text>
+    <text x="336" y="317" fill="#94a3b8">·  p90 11.28 ms  ·</text>
+    <text x="478" y="317" fill="#f59e0b" font-weight="bold">p95 11.32 ms</text>
+    <text x="580" y="317" fill="#fb923c" font-weight="bold">·  p99 11.35 ms</text>
+    <text x="708" y="317" fill="#34d399">·  0 stalls</text>
+
+    <text x="44" y="339" fill="#94a3b8"> 5.96 –  7.31 ms │</text>
+    <text x="184" y="339" fill="#38bdf8">▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇▇</text>
+    <text x="380" y="339" fill="#cbd5e1">│ 39 (48.1%)</text>
+
+    <text x="44" y="357" fill="#94a3b8"> 7.31 –  9.56 ms │</text>
+    <text x="184" y="357" fill="#38bdf8">▇▇▇▇▇▇▇▇▇▇▇▇▇</text>
+    <text x="380" y="357" fill="#cbd5e1">│ 21 (25.9%)</text>
+
+    <text x="44" y="375" fill="#94a3b8"> 9.56 – 11.35 ms │</text>
+    <text x="184" y="375" fill="#f59e0b">▇▇▇▇▇▇▇▇▇▇▇▇▇</text>
+    <text x="380" y="375" fill="#cbd5e1">│ 21 (25.9%)</text>
+
+    <!-- Head-to-Head Comparison Box -->
+    <line x1="34" y1="396" x2="846" y2="396" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="34" y="418" fill="#f8fafc" font-weight="bold">Head-to-Head Comparison (hyperfine-style multi-run summary)</text>
+
+    <text x="44" y="440" fill="#10b981" font-weight="bold">1. fast-local</text>
+    <text x="166" y="440" fill="#94a3b8">(vllm-llama-3.3-70b-fp8)</text>
+    <text x="366" y="440" fill="#e2e8f0">TTFT</text>
+    <text x="404" y="440" fill="#10b981" font-weight="bold">13.24 ± 0.14 ms</text>
+    <text x="536" y="440" fill="#e2e8f0">· ITL p95  4.01 ms ·</text>
+    <text x="698" y="440" fill="#38bdf8" font-weight="bold">459.8 tok/s</text>
+
+    <text x="44" y="460" fill="#c084fc" font-weight="bold">2. cloud-reasoning</text>
+    <text x="190" y="460" fill="#94a3b8">(deepseek-r1-cloud)</text>
+    <text x="366" y="460" fill="#e2e8f0">TTFT</text>
+    <text x="404" y="460" fill="#c084fc" font-weight="bold">44.31 ± 0.06 ms</text>
+    <text x="536" y="460" fill="#e2e8f0">· ITL p95 11.32 ms ·</text>
+    <text x="698" y="460" fill="#e2e8f0">221.9 tok/s</text>
+
+    <rect x="34" y="474" width="812" height="30" rx="6" fill="#111827" stroke="#1e293b"/>
+    <text x="48" y="494" fill="#34d399" font-weight="bold">✦ Summary:</text>
+    <text x="134" y="494" fill="#f8fafc" font-weight="bold">'fast-local' achieved 3.35x lower median TTFT and 2.07x higher tok/s than 'cloud-reasoning'</text>
+  </g>
+</svg>

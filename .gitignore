@@ -1,0 +1,40 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+
+# Virtual environments & test caches
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# Local AI coding agent ephemeral state & transcripts (prevent accidental commit leaks)
+.claude/settings.local.json
+.claude/*.jsonl
+.codex/sessions/
+.codex/history.jsonl
+.cursor/chats/
+.aider*
+.continue/
+
+# OS metadata
+.DS_Store
+Thumbs.db

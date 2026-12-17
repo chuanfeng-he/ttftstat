@@ -1,0 +1,120 @@
+name: "ttftstat — LLM & SSE Streaming Latency Profiler"
+description: "Measure TTFT, reasoning-phase duration, p50/p95/p99 inter-token latency jitter, and tok/s across LLM & SSE endpoints."
+branding:
+  icon: "activity"
+  color: "blue"
+
+inputs:
+  url:
+    description: "Target streaming HTTP/HTTPS endpoint URL (leave empty when demo='true')."
+    required: false
+    default: ""
+  compare-url:
+    description: "Optional second endpoint URL for head-to-head comparison."
+    required: false
+    default: ""
+  demo:
+    description: "Run against the built-in 127.0.0.1 loopback simulator ('true' or 'false')."
+    required: false
+    default: "false"
+  model:
+    description: "Model identifier sent in streaming request payload."
+    required: false
+    default: ""
+  provider:
+    description: "Streaming protocol parser: auto, openai, anthropic, ollama, or raw-sse."
+    required: false
+    default: "auto"
+  runs:
+    description: "Number of measured streaming runs."
+    required: false
+    default: "3"
+  api-key-env:
+    description: "Name of environment variable containing the API token (never echoed)."
+    required: false
+    default: ""
+  svg-file:
+    description: "Optional path to export a shareable dark-mode SVG benchmark chart."
+    required: false
+    default: ""
+  json-file:
+    description: "Optional path to export structured JSON benchmark telemetry."
+    required: false
+    default: ""
+
+outputs:
+  ttft-p50-ms:
+    description: "Median Time to First Token (ms) for the primary target."
+    value: ${{ steps.run-ttftstat.outputs.ttft_p50_ms }}
+  tokens-per-sec:
+    description: "Median streaming throughput (tokens/sec) for the primary target."
+    value: ${{ steps.run-ttftstat.outputs.tokens_per_sec }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install ttftstat
+      shell: bash
+      run: |
+        python -m pip install --upgrade pip
+        python -m pip install "${{ github.action_path }}"
+
+    - name: Run ttftstat benchmark
+      id: run-ttftstat
+      shell: bash
+      env:
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_COMPARE_URL: ${{ inputs.compare-url }}
+        INPUT_DEMO: ${{ inputs.demo }}
+        INPUT_MODEL: ${{ inputs.model }}
+        INPUT_PROVIDER: ${{ inputs.provider }}
+        INPUT_RUNS: ${{ inputs.runs }}
+        INPUT_API_KEY_ENV: ${{ inputs.api-key-env }}
+        INPUT_SVG_FILE: ${{ inputs.svg-file }}
+        INPUT_JSON_FILE: ${{ inputs.json-file }}
+      run: |
+        set -euo pipefail
+        COMMON_ARGS=("--provider" "${INPUT_PROVIDER}" "-n" "${INPUT_RUNS}")
+        if [ -n "${INPUT_MODEL}" ]; then
+          COMMON_ARGS+=("-m" "${INPUT_MODEL}")
+        fi
+        if [ -n "${INPUT_API_KEY_ENV}" ]; then
+          COMMON_ARGS+=("--api-key-env" "${INPUT_API_KEY_ENV}")
+        fi
+        if [ -n "${INPUT_SVG_FILE}" ]; then
+          COMMON_ARGS+=("--svg" "${INPUT_SVG_FILE}")
+        fi
+
+        JSON_TMP="$(mktemp)"
+        MD_TMP="$(mktemp)"
+
+        if [ -n "${INPUT_COMPARE_URL}" ]; then
+          CMD_PREFIX=("compare" "${INPUT_URL}" "${INPUT_COMPARE_URL}")
+        elif [ "${INPUT_DEMO}" = "true" ]; then
+          CMD_PREFIX=("compare" "--demo")
+        else
+          CMD_PREFIX=("${INPUT_URL}")
+        fi
+
+        ttftstat "${CMD_PREFIX[@]}" "${COMMON_ARGS[@]}" --format json -o "${JSON_TMP}"
+        ttftstat "${CMD_PREFIX[@]}" "${COMMON_ARGS[@]}" --format markdown -o "${MD_TMP}"
+        cat "${MD_TMP}" >> "${GITHUB_STEP_SUMMARY}"
+
+        if [ -n "${INPUT_JSON_FILE}" ]; then
+          cp "${JSON_TMP}" "${INPUT_JSON_FILE}"
+        fi
+
+        python - "${JSON_TMP}" >> "${GITHUB_OUTPUT}" <<'PY'
+        import json, sys
+        with open(sys.argv[1], encoding="utf-8") as fh:
+            data = json.load(fh)
+        target = data.get("summary") or data.get("target_a", {})
+        print(f"ttft_p50_ms={target.get('ttft', {}).get('p50_ms', 0.0)}")
+        print(f"tokens_per_sec={target.get('median_tokens_per_sec', 0.0)}")
+        PY
+        rm -f "${JSON_TMP}" "${MD_TMP}"

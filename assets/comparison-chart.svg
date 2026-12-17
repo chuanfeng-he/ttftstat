@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 510" width="880" height="510" role="img" aria-label="ttftstat head-to-head streaming benchmark chart">
+  <defs>
+    <linearGradient id="cmpBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="510" rx="14" fill="url(#cmpBg)" stroke="#1e293b" stroke-width="2"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="36" y="42" fill="#38bdf8" font-size="18" font-weight="bold">ttftstat compare</text>
+    <text x="218" y="42" fill="#cbd5e1" font-size="14">· Head-to-Head LLM &amp; SSE Streaming Benchmark</text>
+    <rect x="36" y="62" width="14" height="14" rx="3" fill="#10b981"/>
+    <text x="58" y="74" fill="#f8fafc" font-size="12.5" font-weight="bold">fast-local</text>
+    <text x="146" y="74" fill="#94a3b8" font-size="12">(vllm-llama-3.3-70b-fp8)</text>
+    <rect x="430" y="62" width="14" height="14" rx="3" fill="#a855f7"/>
+    <text x="452" y="74" fill="#f8fafc" font-size="12.5" font-weight="bold">cloud-reasoning</text>
+    <text x="580" y="74" fill="#94a3b8" font-size="12">(deepseek-r1-cloud)</text>
+    <line x1="36" y1="92" x2="844" y2="92" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="36" y="131" fill="#f8fafc" font-size="13.5" font-weight="bold">TTFT (Median)</text>
+    <text x="36" y="149" fill="#64748b" font-size="11">Time to first token (lower is better)</text>
+    <rect x="250" y="116" width="430" height="18" rx="4" fill="#1e293b"/>
+    <rect x="250" y="116" width="129.2" height="18" rx="4" fill="#10b981"/>
+    <text x="694" y="129" fill="#10b981" font-size="12.5" font-weight="bold">13.28 ms</text>
+    <rect x="250" y="140" width="430" height="18" rx="4" fill="#1e293b"/>
+    <rect x="250" y="140" width="430.0" height="18" rx="4" fill="#a855f7"/>
+    <text x="694" y="153" fill="#c084fc" font-size="12.5" font-weight="bold">44.21 ms</text>
+    <text x="36" y="199" fill="#f8fafc" font-size="13.5" font-weight="bold">ITL p50 (Median Cadence)</text>
+    <text x="36" y="217" fill="#64748b" font-size="11">Inter-token latency p50 (lower is better)</text>
+    <rect x="250" y="184" width="430" height="18" rx="4" fill="#1e293b"/>
+    <rect x="250" y="184" width="186.1" height="18" rx="4" fill="#10b981"/>
+    <text x="694" y="197" fill="#10b981" font-size="12.5" font-weight="bold">3.67 ms</text>
+    <rect x="250" y="208" width="430" height="18" rx="4" fill="#1e293b"/>
+    <rect x="250" y="208" width="430.0" height="18" rx="4" fill="#a855f7"/>
+    <text x="694" y="221" fill="#c084fc" font-size="12.5" font-weight="bold">8.48 ms</text>
+    <text x="36" y="267" fill="#f8fafc" font-size="13.5" font-weight="bold">ITL p95 (Tail Jitter)</text>
+    <text x="36" y="285" fill="#64748b" font-size="11">95th-percentile token interval (lower is better)</text>
+    <rect x="250" y="252" width="430" height="18" rx="4" fill="#1e293b"/>
+    <rect x="250" y="252" width="153.0" height="18" rx="4" fill="#10b981"/>
+    <text x="694" y="265" fill="#10b981" font-size="12.5" font-weight="bold">4.02 ms</text>
+    <rect x="250" y="276" width="430" height="18" rx="4" fill="#1e293b"/>
+    <rect x="250" y="276" width="430.0" height="18" rx="4" fill="#a855f7"/>
+    <text x="694" y="289" fill="#c084fc" font-size="12.5" font-weight="bold">11.31 ms</text>
+    <text x="36" y="335" fill="#f8fafc" font-size="13.5" font-weight="bold">ITL p99 (Extreme Tail)</text>
+    <text x="36" y="353" fill="#64748b" font-size="11">99th-percentile spike bound (lower is better)</text>
+    <rect x="250" y="320" width="430" height="18" rx="4" fill="#1e293b"/>
+    <rect x="250" y="320" width="154.1" height="18" rx="4" fill="#10b981"/>
+    <text x="694" y="333" fill="#10b981" font-size="12.5" font-weight="bold">4.06 ms</text>
+    <rect x="250" y="344" width="430" height="18" rx="4" fill="#1e293b"/>
+    <rect x="250" y="344" width="430.0" height="18" rx="4" fill="#a855f7"/>
+    <text x="694" y="357" fill="#c084fc" font-size="12.5" font-weight="bold">11.34 ms</text>
+    <text x="36" y="403" fill="#f8fafc" font-size="13.5" font-weight="bold">Streaming Throughput</text>
+    <text x="36" y="421" fill="#64748b" font-size="11">End-to-end tokens/sec (higher is better)</text>
+    <rect x="250" y="388" width="430" height="18" rx="4" fill="#1e293b"/>
+    <rect x="250" y="388" width="430.0" height="18" rx="4" fill="#10b981"/>
+    <text x="694" y="401" fill="#10b981" font-size="12.5" font-weight="bold">459.7 tok/s</text>
+    <rect x="250" y="412" width="430" height="18" rx="4" fill="#1e293b"/>
+    <rect x="250" y="412" width="208.1" height="18" rx="4" fill="#a855f7"/>
+    <text x="694" y="425" fill="#c084fc" font-size="12.5" font-weight="bold">222.4 tok/s</text>
+    <rect x="36" y="452" width="808" height="38" rx="8" fill="#111827" stroke="#1e293b"/>
+    <text x="54" y="476" fill="#34d399" font-size="12.5" font-weight="bold">Summary: <tspan fill="#f8fafc">fast-local achieved 3.33x lower median TTFT and 2.07x higher tok/s than cloud-reasoning</tspan></text>
+  </g>
+</svg>
